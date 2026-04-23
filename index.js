@@ -6,7 +6,18 @@ require("dotenv").config();
 // const connectDB = require("./db")
 // connectDB()
 const app = express();
+
+app.use(cors());
+app.use(express.json());
+
+app.get("/", (req, res) => {
+    res.status(200).json({
+        message: "Server is running 🚀"
+    });
+});
+
 const server = http.createServer(app);
+
 const io = new Server(server, {
     cors: {
         origin: "http://localhost:5173",
