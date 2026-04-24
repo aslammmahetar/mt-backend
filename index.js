@@ -172,8 +172,6 @@ io.on("connection", (socket) => {
             const winner = checkWinner(room.board);
             if (winner) {
                 room.winner = winner
-                console.log("winner", winner)
-                console.log("room", room)
                 const winnerName = winner === room?.creator?.Symbol ? room?.creator?.Name : room?.joiner?.Name
                 setTimeout(() => {
                     io.to(roomCode).emit("game-over", { winner, winnerName })
