@@ -20,7 +20,7 @@ const server = http.createServer(app);
 
 const io = new Server(server, {
     cors: {
-        origin: "https://multic.netlify.app/",
+        origin: "https://multic.netlify.app",
         methods: ["GET", "POST"],
         credentials: true
     }
