@@ -20,7 +20,7 @@ const server = http.createServer(app);
 
 const io = new Server(server, {
     cors: {
-        origin: "https://multic.netlify.app/",
+        origin: "https://multic.netlify.app",
         methods: ["GET", "POST"],
         credentials: true
     }
@@ -172,7 +172,9 @@ io.on("connection", (socket) => {
             const winner = checkWinner(room.board);
             if (winner) {
                 room.winner = winner
-                const winnerName = winner === room.creatorSymbol ? room.creator : room.oppUserName
+                console.log("winner", winner)
+                console.log("room", room)
+                const winnerName = winner === room?.creator?.Symbol ? room?.creator?.Name : room?.joiner?.Name
                 setTimeout(() => {
                     io.to(roomCode).emit("game-over", { winner, winnerName })
                 }, 300)
